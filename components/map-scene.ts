@@ -123,7 +123,7 @@ export class MapScene {
     }
     const [bw, bh] = [b[2] - b[0], b[3] - b[1]];
     const fit = Math.min((this.w * 0.96) / bw, (this.hgt * 0.94) / bh);
-    const zoom = this.w < 700 ? Math.min((this.hgt * 0.9) / bh, (this.w * 2.3) / bw) : fit;
+    const zoom = this.w <= 760 ? Math.min((this.hgt * 0.9) / bh, (this.w * 2.3) / bw) : fit;
     this.max = Math.max(0, (bw * zoom - this.w * 0.94) / 2);
     this.view = { zoom, x: ((b[0] + b[2]) / 2 + 1) * zoom - this.w / 2, y: (1 - (b[1] + b[3]) / 2) * zoom - this.hgt / 2 };
     this.clamp();

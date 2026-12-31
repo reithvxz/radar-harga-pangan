@@ -153,7 +153,7 @@ export class PileScene {
   private size() {
     const { clientWidth: w, clientHeight: h } = this.el;
     if (!w || !h) return;
-    const tall = w < 700;
+    const tall = w <= 760; // the same width at which the page puts the halves below each other
     const turned = tall !== this.tall || !this.walls.length;
     this.tall = tall;
     this.r.setSize(w, h, false);

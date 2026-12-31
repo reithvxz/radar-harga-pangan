@@ -2,6 +2,8 @@
 
 Food prices in Indonesia as a 3D map, and tools that turn them into shopping decisions. Nine staple foods, 34 provinces, every month since January 2020. The site is in Indonesian.
 
+**Live: [radar-harga-pangan-iota.vercel.app](https://radar-harga-pangan-iota.vercel.app)**
+
 ![A 3D map of Indonesia made of pillars, taller and more orange where chili is expensive](docs/home.png)
 
 In November 2026 a kilo of curly chili cost Rp42,500 in Bali and Rp137,500 in Maluku.

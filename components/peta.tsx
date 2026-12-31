@@ -81,7 +81,7 @@ export function Peta() {
           },
         );
         scene.current.show(latest.current);
-        if (el.clientWidth < 700) scene.current.goTo(provinceAt("Jawa Timur", ""));
+        if (el.clientWidth <= 760) scene.current.goTo(provinceAt("Jawa Timur", ""));
       } catch {
         setBroken(true);
       }
