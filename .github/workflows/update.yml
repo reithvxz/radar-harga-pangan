@@ -1,0 +1,38 @@
+name: Update prices
+
+on:
+  schedule:
+    - cron: "17 3 25 * *" # on the 25th, after WFP has usually added the last month
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - name: Download from HDX
+        run: |
+          mkdir -p "$RUNNER_TEMP/wfp"
+          curl -fsSL --retry 3 -o "$RUNNER_TEMP/wfp/wfp_food_prices_idn.csv" \
+            "https://data.humdata.org/dataset/72cc0659-142b-41af-821a-cb981a852617/resource/2c0e732c-1d93-4366-8f19-0397064ac5d7/download/wfp_food_prices_idn.csv"
+      - name: Rebuild the data
+        run: |
+          pip install -q -r pipeline/requirements.txt
+          python pipeline/build.py "$RUNNER_TEMP/wfp"
+      # A failure here leaves the site on the old data.
+      - run: npm ci && npm test && npm run build
+      - name: Commit
+        run: |
+          git diff --quiet lib/data && exit 0
+          git config user.name "Okan Athallah Maredith"
+          git config user.email "okan.athallah.maredith-2023@ftmm.unair.ac.id"
+          git commit -m "Update prices" lib/data
+          git push
